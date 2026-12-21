@@ -28,6 +28,7 @@
 <symbol id="cookie" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M21.5 12.2A9.5 9.5 0 1 1 11.9 2.5a4.35 4.35 0 0 0 4.8 4.8 4.5 4.5 0 0 0 4.8 4.9Z"/><path stroke-width="2.5" stroke-linecap="round" d="M8 10h.01M10.2 16.2h.01M15.9 14.3h.01"/></symbol>
 <symbol id="mouse" viewBox="0 0 20 30"><rect x="1" y="1" width="18" height="28" rx="9"/><path d="M10 8v5" stroke-linecap="round" stroke-width="2"/></symbol>
 <symbol id="chart" viewBox="0 0 24 24"><path d="M1 13h5l4-10 4 18 3-8h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></symbol>
+<g id="contours" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M-20 313 C215 180 277 556 448 240 S704 126 783 20"/><path d="M-20 322 C215 196 277 549 448 246 S704 136 783 25"/><path d="M-20 331 C215 212 277 542 448 252 S704 146 783 30"/><path d="M-20 340 C215 228 277 535 448 258 S704 156 783 35"/><path d="M-20 349 C215 244 277 528 448 264 S704 166 783 40"/><path d="M-20 358 C215 260 277 521 448 270 S704 176 783 45"/><path d="M-20 367 C215 276 277 514 448 276 S704 186 783 50"/><path d="M-20 376 C215 292 277 507 448 282 S704 196 783 55"/><path d="M-20 385 C215 308 277 500 448 288 S704 206 783 60"/><path d="M-20 394 C215 324 277 493 448 294 S704 216 783 65"/><path d="M-20 403 C215 340 277 486 448 300 S704 226 783 70"/><path d="M-20 412 C215 356 277 479 448 306 S704 236 783 75"/><path d="M-20 421 C215 372 277 472 448 312 S704 246 783 80"/><path d="M-20 430 C215 388 277 465 448 318 S704 256 783 85"/><path d="M-20 439 C215 404 277 458 448 324 S704 266 783 90"/><path d="M-20 448 C215 420 277 451 448 330 S704 276 783 95"/></g>
 </defs>
 </svg>
 <header id="head">
@@ -81,23 +82,42 @@
 <section id="pod" class="pad" aria-labelledby="podTitle">
   <div class="wrap tech">
     <div class="details">
-      <p class="kicker">Technology</p>
-      <h2 id="podTitle">The OXY vest<span>.</span></h2>
+      <p class="kicker"><svg viewBox="0 0 36 22" aria-hidden="true"><path d="M1 12h7l3-6 4 12 5-16 4 15 3-5h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Technology</p>
+      <h2 id="podTitle">The <b>OXY</b> vest<span>.</span></h2>
       <p class="copy">Pod A fits between your shoulder blades. A separate heart rate monitor snaps onto the front of the vest.</p>
       <div class="features">
-        <button class="feature" aria-expanded="true" aria-controls="heartText">Heart rate monitor</button>
+        <button class="feature" aria-expanded="true" aria-controls="heartText"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M3.4 11.7C-1 4.7 7.5.1 12 6c4.5-5.9 13-1.3 8.6 5.7M5.6 15.8 12 21l6.4-5.2M1.5 12.5H7l2.1-3.1 3.5 6.2 2.3-4.8 1.4 1.7h6.2"/></svg>Heart rate monitor</button>
         <p id="heartText">Compare your average heart rate with the distance you ran in each half to see how your effort changed. <a href="#demo" class="example">See a match example</a></p>
-        <button class="feature" aria-expanded="false" aria-controls="gpsText">GPS tracking</button>
+        <button class="feature" aria-expanded="false" aria-controls="gpsText"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg>GPS tracking</button>
         <p id="gpsText" hidden>The GPS receiver samples position ten times a second to map your runs and estimate distance and speed.</p>
-        <button class="feature" aria-expanded="false" aria-controls="motionText">Motion sensing</button>
+        <button class="feature" aria-expanded="false" aria-controls="motionText"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><circle cx="16.5" cy="4.5" r="2.1"/><path d="m4 11 3.4-3.8 6.2.8 3.1 4H21M13.3 8.4 9.9 14l5.2 2.1.8 5M10 14l-3.8 5H2"/></svg>Motion sensing</button>
         <p id="motionText" hidden>An accelerometer and gyroscope sense how you speed up, slow down and turn, even over short distances.</p>
-        <button class="feature" aria-expanded="false" aria-controls="chargeText">Charging and feedback</button>
+        <button class="feature" aria-expanded="false" aria-controls="chargeText"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="m14.2 1-11 13.1h7.5L9.8 23l11-13h-7.4z"/></svg>Charging and feedback</button>
         <p id="chargeText" hidden>Charge the pod through its USB C port. A light and a small vibration motor are built into the design for status alerts.</p>
       </div>
     </div>
-    <figure class="product">
+    <figure class="product" data-mode="heart">
+      <div class="wearer">
       <img class="vestPhoto" src="assets/vest.webp" alt="Footballer wearing a black performance vest with a small white OXY logo on the chest" width="1254" height="1254" loading="lazy">
       <img class="vestPrint" src="assets/oxy.webp" alt="" width="2048" height="2048">
+      </div>
+      <img class="featurePhoto gps" src="assets/player.webp" alt="" width="1536" height="1024" loading="lazy">
+      <img class="featurePhoto motionShot" src="assets/burst.webp" alt="" width="624" height="624" loading="lazy">
+      <img class="featurePhoto charge" src="assets/pod.jpg" alt="" width="1920" height="1080" loading="lazy">
+      <svg viewBox="0 0 600 600" aria-hidden="true" class="traces" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <g class="ecg">
+          <circle class="ping" cx="347" cy="351" r="24"/>
+          <circle cx="347" cy="351" r="6" stroke="white" fill="currentColor" stroke-width="2"/>
+          <path d="M354 351h24l14-14 17 33 25-80 21 110 18-62 12 13h20l8-7 10 14 6-7h75"/>
+        </g>
+        <g class="route">
+          <path d="M-20 462 C110 362 70 260 172 241 S267 142 392 184" stroke-dasharray="6 8"/>
+          <circle cx="392" cy="184" r="6" fill="currentColor" stroke="white" stroke-width="2"/>
+          <circle class="ping" cx="392" cy="184" r="27"/>
+        </g>
+        <g class="pace"><path d="M-2 430Q154 428 437 301M-2 454Q197 443 406 330M-2 478Q195 464 380 357"/></g>
+        <g class="power"><circle class="ping" cx="280" cy="465" r="21"/><path d="M280 465l-42 44H-2"/><circle cx="280" cy="465" r="5" fill="currentColor" stroke="white" stroke-width="2"/></g>
+      </svg>
     </figure>
   </div>
 </section>
@@ -106,10 +126,11 @@
     <img id="individual" src="assets/player.webp" alt="Footballer in a black tracking vest sprinting under floodlights" width="1536" height="1024" loading="lazy">
     <img id="squad" src="assets/teams.webp" alt="An overhead view of a squad in a small sided football drill" width="1536" height="1024" loading="lazy" hidden>
   </div>
+  <div class="pitchArc" aria-hidden="true"></div>
   <div class="wrap audBody">
     <div class="switch" role="group" aria-label="Who is OXY for">
-      <button id="players" aria-pressed="true" data-view="players">For players</button>
-      <button id="teams" aria-pressed="false" data-view="teams">For teams</button>
+      <button id="players" aria-pressed="true" data-view="players"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M4.5 21v-1.2A6.5 6.5 0 0 1 11 14h2a6.5 6.5 0 0 1 6.5 5.8V21"/></svg>For players</button>
+      <button id="teams" aria-pressed="false" data-view="teams"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><circle cx="9" cy="7" r="3.7"/><path d="M1.5 21v-1.5c0-3.3 2.9-5.5 6-5.5h3c3.1 0 6 2.2 6 5.5V21m-.6-17.5a3.6 3.6 0 0 1 0 7m2 3.7c3.2.8 4.6 2.7 4.6 6.5"/></svg>For teams</button>
     </div>
     <div class="audCopy" aria-live="polite">
       <h2 id="audTitle">What happens<br>off the ball<span>?</span></h2>
@@ -121,15 +142,16 @@
 <section id="stats" aria-labelledby="statsTitle" aria-roledescription="carousel">
   <div class="wrap guideWrap">
     <div class="guideIntro">
-      <p class="kicker">Performance guide</p>
-      <h2 id="statsTitle">Your match stats<span>.</span></h2>
+      <p class="kicker"><svg viewBox="0 0 36 22" aria-hidden="true"><path d="M1 12h7l3-6 4 12 5-16 4 15 3-5h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Performance guide</p>
+      <h2 id="statsTitle">Your <b>match stats</b><span>.</span></h2>
       <p class="copy">See how far you ran, where you played and how hard you worked in each half.</p>
     </div>
+    <div id="statSteps" role="group" aria-label="Choose stats to show"></div>
     <div class="sliderFrame">
       <div class="statTrack" id="statTrack" tabindex="0" role="group" aria-label="Match stats" aria-describedby="slideHint">
         <article class="statCard" aria-labelledby="distanceLabel">
           <div class="statImage"><img src="assets/track.webp" alt="" draggable="false" width="624" height="624" loading="lazy"></div>
-          <div class="statBody">
+          <div class="statBody"><svg class="contours" viewBox="0 0 720 430" aria-hidden="true"><use href="#contours"/></svg>
             <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="6" cy="24" r="3"/><circle cx="26" cy="8" r="3"/><path d="M9 24h14a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h14"/></svg>
             <h3 id="distanceLabel">Distance covered</h3>
             <p class="statLead">How far did you go?</p>
@@ -138,7 +160,7 @@
         </article>
         <article class="statCard" aria-labelledby="speedLabel">
           <div class="statImage"><img src="assets/velocity.webp" alt="" draggable="false" width="624" height="624" loading="lazy"></div>
-          <div class="statBody">
+          <div class="statBody"><svg class="contours" viewBox="0 0 720 430" aria-hidden="true"><use href="#contours"/></svg>
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25a13 13 0 1 1 22 0M17 18l7-9"/><circle cx="16" cy="19" r="2"/></svg>
             <h3 id="speedLabel">Top speed</h3>
             <p class="statLead">Find your fastest run.</p>
@@ -147,7 +169,7 @@
         </article>
         <article class="statCard" aria-labelledby="sprintLabel">
           <div class="statImage"><img src="assets/burst.webp" alt="" draggable="false" width="624" height="624" loading="lazy"></div>
-          <div class="statBody">
+          <div class="statBody"><svg class="contours" viewBox="0 0 720 430" aria-hidden="true"><use href="#contours"/></svg>
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19 3 6 18h9l-2 11 13-16h-9Z"/></svg>
             <h3 id="sprintLabel">Sprints</h3>
             <p class="statLead">How often did you sprint?</p>
@@ -156,7 +178,7 @@
         </article>
         <article class="statCard" aria-labelledby="heartLabel">
           <div class="statImage"><img src="assets/effort.webp" alt="" draggable="false" width="624" height="624" loading="lazy"></div>
-          <div class="statBody">
+          <div class="statBody"><svg class="contours" viewBox="0 0 720 430" aria-hidden="true"><use href="#contours"/></svg>
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 14C0 6 10 1 16 9c6-8 16-3 12 5M7 20l9 8 9-8M2 16h8l3-5 4 10 3-7 2 2h8"/></svg>
             <h3 id="heartLabel">Average heart rate</h3>
             <p class="statLead">How hard did you work?</p>
@@ -172,7 +194,7 @@
               <g id="guideSpots"></g><use href="#fieldLines"/>
             </svg>
           </div>
-          <div class="statBody">
+          <div class="statBody"><svg class="contours" viewBox="0 0 720 430" aria-hidden="true"><use href="#contours"/></svg>
             <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="6" width="28" height="20" rx="1.5"/><path d="M16 6v20M2 12h5v8H2m28-8h-5v8h5"/><circle cx="16" cy="16" r="4"/></svg>
             <h3 id="pitchLabel">Pitch heatmap</h3>
             <p class="statLead">See where you played.</p>
@@ -183,7 +205,7 @@
       <p id="slideHint" class="sr">Use the left and right arrow keys to browse all five stats.</p>
       <div class="slideControls">
         <button id="statPrev" class="iconBtn" aria-label="Previous stat" aria-controls="statTrack"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div id="statSteps" role="group" aria-label="Choose stats to show"></div>
+        <div class="progressLine" aria-hidden="true"><i></i></div>
         <button id="statNext" class="iconBtn" aria-label="Next stat" aria-controls="statTrack"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <div class="sr" id="statStatus" aria-live="polite" aria-atomic="true"></div>
@@ -193,7 +215,7 @@
 <section id="demo" class="pad" aria-labelledby="demoTitle">
   <div class="wrap">
     <div class="demoHead">
-      <div><p class="kicker">Interactive demo · Sample data</p><h2 id="demoTitle">Match breakdown<span>.</span></h2></div>
+      <div><p class="kicker"><svg viewBox="0 0 36 22" aria-hidden="true"><path d="M1 12h7l3-6 4 12 5-16 4 15 3-5h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Interactive demo · Sample data</p><h2 id="demoTitle">Match <b>breakdown</b><span>.</span></h2></div>
       <div class="switch" id="period" role="group" aria-label="Match period">
         <button aria-pressed="true" data-period="0">Full match</button>
         <button aria-pressed="false" data-period="1">First half</button>
@@ -237,7 +259,7 @@
 </section>
 <section id="faq" class="pad" aria-labelledby="faqTitle">
   <div class="wrap questions">
-    <div><p class="kicker">FAQs</p><h2 id="faqTitle">Questions<span>?</span></h2></div>
+    <div class="faqIntro"><p class="kicker"><svg viewBox="0 0 36 22" aria-hidden="true"><path d="M1 12h7l3-6 4 12 5-16 4 15 3-5h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>FAQs</p><h2 id="faqTitle">Questions<span>?</span></h2></div>
     <div class="accordion">
       <details><summary>Who is OXY for?</summary><p>OXY is developing a wearable GPS tracker for footballers and coaches, with grassroots clubs and academies in mind.</p></details>
       <details><summary>Where do I wear the pod?</summary><p>The pod is designed to fit inside a pocket at the top of a tracking vest, high on your back between your shoulder blades.</p></details>
@@ -249,6 +271,7 @@
 </section>
 </main>
 <footer>
+<svg class="contours" viewBox="0 0 720 430" aria-hidden="true"><use href="#contours"/></svg>
 <div class="wrap">
   <div class="endmain">
     <div class="about"><a class="brand" href="#overview" aria-label="OXY home"><img src="assets/oxy.webp" alt="OXY" width="2048" height="2048"></a><p>Football performance technology<br>Abuja, Nigeria</p></div>

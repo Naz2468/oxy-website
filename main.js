@@ -128,6 +128,9 @@ all('dialog').forEach((dialog) => dialog.addEventListener('click',(e) => {
 }));
 
 all('.feature').forEach((btn) => btn.addEventListener('click',() => {
+  const mode=btn.getAttribute('aria-controls').replace('Text','');
+  $('.product').dataset.mode=mode;
+  $('.wearer').setAttribute('aria-hidden',String(mode!=='heart'));
   const wasOpen=btn.getAttribute('aria-expanded')==='true';
   all('.feature').forEach((other) => {
     const expanded=other===btn&&!wasOpen;
@@ -177,50 +180,62 @@ function setupStatSlider(){
   const labels=cards.map((card) => card.querySelector('h3').textContent);
   const steps=$('#statSteps');
   const status=$('#statStatus');
+  const progress=$('.progressLine i');
   let page=0;
-  let visible=0;
   let stride=0;
   let mouse=null;
   let scrollFrame=0;
-
+  let requested=null;
   function updatePosition(){
-    const first=Math.round(track.scrollLeft/stride);
-    page=Math.max(0,Math.min(first,cards.length-visible));
-    Array.from(steps.children).forEach((btn,i) => {
-      if(i===page)btn.setAttribute('aria-current','true');
-      else btn.removeAttribute('aria-current');
+    if(!stride)return;
+    page=Math.max(0,Math.min(Math.round(track.scrollLeft/stride),cards.length-1));
+    if(requested===page)requested=null;
+    Array.from(steps.children).forEach((button,i) => {
+      if(i===page)button.setAttribute('aria-current','true');
+      else button.removeAttribute('aria-current');
+      cards[i].setAttribute('aria-hidden',String(i!==page));
     });
-    const text=labels.slice(page,page+visible).join(', ');
-    if(status.textContent!==text)status.textContent=text;
+    progress.style.transform='translateX('+(page*100)+'%)';
+    if(status.textContent!==labels[page])status.textContent=labels[page];
   }
 
   function moveTo(index,instant=false){
-    const pages=cards.length-visible+1;
-    const target=(index+pages)%pages;
+    const target=(index+cards.length)%cards.length;
+    requested=target;
     track.scrollTo({left:target*stride,behavior:instant||motionPref.matches?'instant':'smooth'});
+    if(instant||motionPref.matches)updatePosition();
   }
-
   function measure(){
-    const newCount=Number(getComputedStyle(track).getPropertyValue('--show'));
     stride=cards[1].getBoundingClientRect().left-cards[0].getBoundingClientRect().left;
-    if(newCount!==visible){
-      visible=newCount;
-      steps.replaceChildren();
-      for(let i=0;i<=cards.length-visible;i++){
-        const button=document.createElement('button');
-        button.type='button';
-        button.setAttribute('aria-label','Show '+labels.slice(i,i+visible).join(', '));
-        button.setAttribute('aria-controls',track.id);
-        button.addEventListener('click',() => moveTo(i));
-        steps.append(button);
-      }
-    }
-    moveTo(Math.min(page,cards.length-visible),true);
-    updatePosition();
+    moveTo(page,true);
   }
 
-  $('#statPrev').addEventListener('click',() => moveTo(page-1));
-  $('#statNext').addEventListener('click',() => moveTo(page+1));
+  cards.forEach((card,i) => {
+    const button=document.createElement('button');
+    const text=document.createElement('span');
+    text.textContent=labels[i];
+    button.type='button';
+    button.setAttribute('aria-label','Show '+labels[i]);
+    button.setAttribute('aria-controls',track.id);
+    button.append(card.querySelector('.statBody > svg:not(.contours)'),text);
+    button.addEventListener('click',() => moveTo(i));
+    steps.append(button);
+  });
+  steps.addEventListener('keydown',(e) => {
+    const i=Array.from(steps.children).indexOf(e.target);
+    const target={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:cards.length-1};
+    if(e.altKey||e.metaKey||e.ctrlKey||!Object.hasOwn(target,e.key))return;
+    e.preventDefault();
+    const index=(target[e.key]+cards.length)%cards.length;
+    steps.children[index].focus({preventScroll:true});
+    moveTo(index);
+  });
+  $('#statPrev').addEventListener('click',() => moveTo((requested??page)-1));
+  $('#statNext').addEventListener('click',() => moveTo((requested??page)+1));
+  track.addEventListener('scrollend',() => { requested=null;updatePosition() });
+  track.addEventListener('wheel',() => {requested=null},{passive:true});
+  track.addEventListener('touchstart',() => {requested=null},{passive:true});
+
   track.addEventListener('scroll',() => {
     if(!scrollFrame)scrollFrame=requestAnimationFrame(() => {scrollFrame=0;updatePosition()});
   },{passive:true});
@@ -252,8 +267,8 @@ function setupStatSlider(){
     moveTo(end);
   }
   track.addEventListener('lostpointercapture',release);
-  measure();
   new ResizeObserver(measure).observe(track);
+  measure();
 }
 setupStatSlider();
 
@@ -270,6 +285,9 @@ function showStats(){
   all('[data-period]').forEach((btn) => btn.setAttribute('aria-pressed',String(+btn.dataset.period===period)));
   $('#mapDesc').textContent=position.selectedOptions[0].textContent+'. '+desc;
   drawZones($('#heatzones'),spots);
+  if(!motionPref.matches){
+    [$('#readout'),$('#heatzones')].forEach((el) => el.animate([{opacity:.25},{opacity:1}],{duration:320,easing:'ease-out'}));
+  }
 }
 position.addEventListener('change',showStats);
 all('[data-period]').forEach((btn) => btn.addEventListener('click',() => {period=+btn.dataset.period;showStats()}));
