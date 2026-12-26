@@ -80,7 +80,7 @@ const format = hero.canPlayType('video/mp4; codecs="avc1.64002A"')?'mp4':'webm';
 const source = () => {
   const base = small.matches?'assets/podmobile':'assets/pod';
   const codec = fallback?(format==='mp4'?'webm':'mp4'):format;
-  return {video:base+'.'+codec,poster:base+'.jpg'};
+  return {video:base+'.'+codec+'?v=r01',poster:base+'.jpg?v=r01'};
 };
 function frameShot(){
   const t=hero.currentTime;
