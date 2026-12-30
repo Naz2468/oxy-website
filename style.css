@@ -454,6 +454,11 @@ footer .brand img{filter:invert(1)}
 footer .endmain a:not(.brand),footer .endmain button,footer .about p,footer .endline{color:#d1e4dc}
 footer .endmain a:hover,footer .endmain button:hover,footer .endline a:hover{color:#6aefb4}
 footer .endline{border-color:#dafff32f}
+.contactEmail{overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:560px){
+  footer .endline{flex-wrap:wrap;row-gap:20px}
+  footer .endline .contactEmail{order:-1;flex-basis:100%}
+}
 [data-theme=light] footer{background:#def2e9;color:#062a1b}
 [data-theme=light] footer .brand img{filter:none}
 [data-theme=light] footer .endline{border-color:#00221438}

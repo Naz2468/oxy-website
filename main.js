@@ -366,7 +366,7 @@ const docs={
     <p>Your settings remain here until you change or delete them. If your browser blocks storage, they last only until you leave the page.</p>
     <button class="line" data-doc="settings">Change my choice</button>`],
   business:['Business details',`
-    <h3>OXY</h3><p>Abuja, Nigeria</p>
+    <h3>OXY</h3><p>Abuja, Nigeria<br><a class="contactEmail" href="mailto:info@poweredbyoxy.com">info@poweredbyoxy.com</a></p>
     <p>OXY is developing wearable football tracking technology for players, clubs and academies. Pod A is a GPS and motion tracker designed to fit in the back of a training vest.</p>
     <h3>Product preview</h3><p>This site is for exploring the prototype. It does not take orders, accept payments or collect mailing list details.</p>
     <button class="line" data-doc="privacy">Privacy policy</button>`],
